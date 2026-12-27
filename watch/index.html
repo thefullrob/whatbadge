@@ -49,6 +49,32 @@ h2{font:800 clamp(1.6rem,4vw,2.2rem)/1.1 var(--display);margin:56px 0 6px}
 .meta p{margin:0;color:var(--muted);font-size:1rem;line-height:1.45}
 .len{font-weight:700;color:var(--ink)}
 footer{margin:64px 0 0;padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:1rem}
+
+.vwrap{position:relative}
+.vover{position:absolute;inset:0;border:0;padding:0;margin:0;cursor:pointer;background:#000 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+.vover[hidden]{display:none}
+.vplay{width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.55);box-shadow:0 0 0 2px rgba(255,255,255,.85) inset;position:relative}
+.vplay::after{content:"";position:absolute;left:27px;top:21px;border-left:20px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.vspin{display:none;width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;animation:vs .8s linear infinite}
+.vover.loading .vplay{display:none}.vover.loading .vspin{display:block}
+@keyframes vs{to{transform:rotate(360deg)}}
+.flip{margin-top:22px;max-width:560px}
+.flip-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px;-webkit-overflow-scrolling:touch}
+.flip-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;min-height:420px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.slide img.ph{width:100%;border-radius:12px;margin:0 0 16px;aspect-ratio:16/9;object-fit:cover}
+.slide .k{font:800 .95rem/1 var(--display);color:var(--orange);letter-spacing:.04em}
+.slide h3{font:800 clamp(1.6rem,5vw,2.1rem)/1.1 var(--display);margin:8px 0 8px}
+.slide p{margin:0 auto;max-width:28rem;color:var(--muted)}
+.slide .price{font:800 clamp(3.6rem,14vw,5rem)/1 var(--display);color:var(--ink);margin:6px 0 6px}
+.slide .qr{width:190px;height:190px;margin:12px auto 10px;background:#fff;padding:8px;border-radius:12px}
+.slide .btn{display:inline-block;margin:16px auto 0;background:var(--green);color:var(--green-ink);text-decoration:none;font:700 1.05rem/1 var(--body);padding:14px 20px;border-radius:10px}
+.flip-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+.flip-nav>button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 1.3rem/1 var(--body);cursor:pointer}
+.flip-nav>button:disabled{opacity:.35;cursor:default}
+.flip-dots{display:flex;gap:8px}
+.flip-dots button{width:11px;height:11px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.flip-dots button[aria-current="true"]{background:var(--green)}
 </style>
 </head>
 <body>
@@ -62,19 +88,33 @@ footer{margin:64px 0 0;padding:28px 0 48px;border-top:1px solid var(--line);colo
   <section class="idea">
     <div class="idea-head"><h3>Groceries</h3><p>Julie can't get Brad's attention from the garage. With WHAT™, he hears her the first time.</p></div>
     <div class="pair">
-      <div class="card"><video controls playsinline preload="metadata" poster="../review/poster-groceries.jpg?v=20261124"><source src="../review/ad-groceries.mp4?v=20261124" type="video/mp4"></video><div class="meta"><div class="num">WITH NARRATOR</div><p><span class="len">28 sec</span></p></div></div>
-      <div class="card"><video controls playsinline preload="metadata" poster="../review/poster-groceries-15.jpg?v=20261124"><source src="../review/ad-groceries-15.mp4?v=20261124" type="video/mp4"></video><div class="meta"><div class="num">15 SECONDS</div><p><span class="len">15 sec</span></p></div></div>
+      <div class="card"><video controls playsinline preload="metadata" poster="../review/poster-groceries.jpg?v=20261227"><source src="../review/ad-groceries.mp4?v=20261227" type="video/mp4"></video><div class="meta"><div class="num">WITH NARRATOR</div><p><span class="len">28 sec</span></p></div></div>
+      <div class="card"><video controls playsinline preload="metadata" poster="../review/poster-groceries-15.jpg?v=20261227"><source src="../review/ad-groceries-15.mp4?v=20261227" type="video/mp4"></video><div class="meta"><div class="num">15 SECONDS</div><p><span class="len">15 sec</span></p></div></div>
     </div>
   </section>
   <section class="idea">
-    <div class="idea-head"><h3>The Gift</h3><p>A daughter gives her parents a pair. Mom says "George?" and he answers.</p></div>
+    <div class="idea-head"><h3>The Gift</h3><p>Mom can't find Dad while her daughter is on the phone. With WHAT™, she says "George?" and he answers.</p></div>
     <div class="pair">
-      <div class="card"><video controls playsinline preload="metadata" poster="../review/poster-gift.jpg?v=20261124"><source src="../review/ad-gift.mp4?v=20261124" type="video/mp4"></video><div class="meta"><div class="num">WITH NARRATOR</div><p><span class="len">18 sec</span></p></div></div>
-      <div class="card"><video controls playsinline preload="metadata" poster="../review/poster-gift-15.jpg?v=20261124"><source src="../review/ad-gift-15.mp4?v=20261124" type="video/mp4"></video><div class="meta"><div class="num">15 SECONDS</div><p><span class="len">14 sec</span></p></div></div>
+      <div class="card"><video controls playsinline preload="metadata" poster="../review/poster-gift.jpg?v=20261227"><source src="../review/ad-gift.mp4?v=20261227" type="video/mp4"></video><div class="meta"><div class="num">WITH NARRATOR</div><p><span class="len">24 sec</span></p></div></div>
+      <div class="card"><video controls playsinline preload="metadata" poster="../review/poster-gift-15.jpg?v=20261227"><source src="../review/ad-gift-15.mp4?v=20261227" type="video/mp4"></video><div class="meta"><div class="num">15 SECONDS</div><p><span class="len">16 sec</span></p></div></div>
     </div>
   </section>
 </div>
+<h2>After the video</h2>
+<p class="lede">Swipe through to see how it works and what it costs.</p>
+<div class="flip" aria-label="About WHAT, swipe through">
+  <div class="flip-track">
+    <div class="slide"><img class="ph" src="../hero-badges.jpg" alt="Two WHAT badges" loading="lazy"><span class="k">MEET WHAT™</span><h3>Just say a name.</h3><p>A small badge you wear. Say someone's name and talk to them from anywhere in the house.</p></div>
+    <div class="slide"><span class="k">HOW IT WORKS</span><h3>Say a name. Talk. Done.</h3><p>No buttons, no screen, no menus, nothing to press. Pin it on and talk. They hear you clearly, downstairs, in the garage, or out on the lanai.</p></div>
+    <div class="slide"><img class="ph" src="../wearing-badge.jpg" alt="A mother wearing a WHAT badge" loading="lazy"><span class="k">NOTHING TO SET UP</span><h3>No phone. No app. No Wi-Fi.</h3><p>The badges talk directly to each other, so your conversations stay inside your home.</p></div>
+    <div class="slide"><span class="k">THE PRICE</span><div class="price">$229</div><h3>Two badges, one for each of you.</h3><p>That's the full price of the finished product. Reserve a pair today for $10, fully refundable at any time.</p></div>
+    <div class="slide"><span class="k">SCAN TO RESERVE</span><img class="qr" src="../review/qr-whatbadge.svg" alt="QR code that opens whatbadge.com"><h3>whatbadge.com</h3><p>Point your phone's camera at the code, or tap below.</p><a class="btn" href="https://whatbadge.com/">Reserve a pair for $10</a></div>
+  </div>
+  <div class="flip-nav"><button type="button" class="flip-prev" aria-label="Previous card">‹</button><div class="flip-dots"></div><button type="button" class="flip-next" aria-label="Next card">›</button></div>
+</div>
+
 <footer>Learn more and reserve a pair for $10 (fully refundable) at <a href="https://whatbadge.com/" style="color:inherit">whatbadge.com</a>.</footer>
 </div>
+<script src="../review/player.js?v=1"></script>
 </body>
 </html>

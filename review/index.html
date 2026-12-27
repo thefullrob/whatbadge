@@ -49,6 +49,32 @@ h2{font:800 clamp(1.6rem,4vw,2.2rem)/1.1 var(--display);margin:56px 0 6px}
 .meta p{margin:0;color:var(--muted);font-size:1rem;line-height:1.45}
 .len{font-weight:700;color:var(--ink)}
 footer{margin:64px 0 0;padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:1rem}
+
+.vwrap{position:relative}
+.vover{position:absolute;inset:0;border:0;padding:0;margin:0;cursor:pointer;background:#000 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+.vover[hidden]{display:none}
+.vplay{width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.55);box-shadow:0 0 0 2px rgba(255,255,255,.85) inset;position:relative}
+.vplay::after{content:"";position:absolute;left:27px;top:21px;border-left:20px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.vspin{display:none;width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;animation:vs .8s linear infinite}
+.vover.loading .vplay{display:none}.vover.loading .vspin{display:block}
+@keyframes vs{to{transform:rotate(360deg)}}
+.flip{margin-top:22px;max-width:560px}
+.flip-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px;-webkit-overflow-scrolling:touch}
+.flip-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;min-height:420px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.slide img.ph{width:100%;border-radius:12px;margin:0 0 16px;aspect-ratio:16/9;object-fit:cover}
+.slide .k{font:800 .95rem/1 var(--display);color:var(--orange);letter-spacing:.04em}
+.slide h3{font:800 clamp(1.6rem,5vw,2.1rem)/1.1 var(--display);margin:8px 0 8px}
+.slide p{margin:0 auto;max-width:28rem;color:var(--muted)}
+.slide .price{font:800 clamp(3.6rem,14vw,5rem)/1 var(--display);color:var(--ink);margin:6px 0 6px}
+.slide .qr{width:190px;height:190px;margin:12px auto 10px;background:#fff;padding:8px;border-radius:12px}
+.slide .btn{display:inline-block;margin:16px auto 0;background:var(--green);color:var(--green-ink);text-decoration:none;font:700 1.05rem/1 var(--body);padding:14px 20px;border-radius:10px}
+.flip-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+.flip-nav>button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 1.3rem/1 var(--body);cursor:pointer}
+.flip-nav>button:disabled{opacity:.35;cursor:default}
+.flip-dots{display:flex;gap:8px}
+.flip-dots button{width:11px;height:11px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.flip-dots button[aria-current="true"]{background:var(--green)}
 </style>
 </head>
 <body>
@@ -56,7 +82,8 @@ footer{margin:64px 0 0;padding:28px 0 48px;border-top:1px solid var(--line);colo
 <header>
   <span class="tag">For Brad and Rick</span>
   <h1>WHAT™ ad review</h1>
-  <p class="lede">These are the phone versions of the ads for the test. Every idea comes two ways: a longer one with a narrator, and a short 15 second one. All of them have captions, since most people scroll with the sound off. Tap a video to play it.</p>
+  <p class="lede"><b>Updated Dec 27 with Brad's changes:</b> every idea now shows the problem first, then WHAT™ fixing it.</p>
+  <p class="lede" style="margin-top:10px">These are the phone versions of the ads for the test. Every idea comes two ways: a longer one with a narrator, and a short 15 second one. All of them have captions, since most people scroll with the sound off. Tap a video to play it.</p>
   <div class="steps"><ol>
     <li>Watch the five ideas below.</li>
     <li>Pick your <b>top two ideas</b>. Each one you pick gets tested both ways, narrated and 15 seconds.</li>
@@ -70,58 +97,72 @@ footer{margin:64px 0 0;padding:28px 0 48px;border-top:1px solid var(--line);colo
   <section class="idea">
     <div class="idea-head"><span class="idea-num">IDEA 1</span><h3>Groceries</h3><p>Julie can't get Brad's attention from the garage. With WHAT™, he hears her the first time.</p></div>
     <div class="pair">
-      <div class="card"><video controls playsinline preload="none" poster="poster-groceries.jpg?v=20261124"><source src="ad-groceries.mp4?v=20261124" type="video/mp4"></video><div class="meta"><div class="num">NARRATED</div><p><span class="len">28 sec</span></p></div></div>
-      <div class="card"><video controls playsinline preload="none" poster="poster-groceries-15.jpg?v=20261124"><source src="ad-groceries-15.mp4?v=20261124" type="video/mp4"></video><div class="meta"><div class="num">15 SECONDS</div><p><span class="len">15 sec</span></p></div></div>
+      <div class="card"><video controls playsinline preload="none" poster="poster-groceries.jpg?v=20261227"><source src="ad-groceries.mp4?v=20261227" type="video/mp4"></video><div class="meta"><div class="num">NARRATED</div><p><span class="len">28 sec</span></p></div></div>
+      <div class="card"><video controls playsinline preload="none" poster="poster-groceries-15.jpg?v=20261227"><source src="ad-groceries-15.mp4?v=20261227" type="video/mp4"></video><div class="meta"><div class="num">15 SECONDS</div><p><span class="len">15 sec</span></p></div></div>
     </div>
   </section>
   <section class="idea">
-    <div class="idea-head"><span class="idea-num">IDEA 2</span><h3>Over the Game</h3><p>Ed's TV is too loud for Carol to hear him. With WHAT™, she hears him and not the TV.</p></div>
+    <div class="idea-head"><span class="idea-num">IDEA 2</span><h3>Over the Game</h3><p>Ed shouts over the game and Carol can't hear a word. With WHAT™, she hears him and not the TV.</p></div>
     <div class="pair">
-      <div class="card"><video controls playsinline preload="none" poster="poster-over-the-game.jpg?v=20261124"><source src="ad-over-the-game.mp4?v=20261124" type="video/mp4"></video><div class="meta"><div class="num">NARRATED</div><p><span class="len">21 sec</span></p></div></div>
-      <div class="card"><video controls playsinline preload="none" poster="poster-over-the-game-15.jpg?v=20261124"><source src="ad-over-the-game-15.mp4?v=20261124" type="video/mp4"></video><div class="meta"><div class="num">15 SECONDS</div><p><span class="len">15 sec</span></p></div></div>
+      <div class="card"><video controls playsinline preload="none" poster="poster-over-the-game.jpg?v=20261227"><source src="ad-over-the-game.mp4?v=20261227" type="video/mp4"></video><div class="meta"><div class="num">NARRATED</div><p><span class="len">22 sec</span></p></div></div>
+      <div class="card"><video controls playsinline preload="none" poster="poster-over-the-game-15.jpg?v=20261227"><source src="ad-over-the-game-15.mp4?v=20261227" type="video/mp4"></video><div class="meta"><div class="num">15 SECONDS</div><p><span class="len">15 sec</span></p></div></div>
     </div>
   </section>
   <section class="idea">
-    <div class="idea-head"><span class="idea-num">IDEA 3</span><h3>Privacy, One Word Away</h3><p>Mrs. Chen keeps her privacy, and her aide Rosa is one word away.</p></div>
+    <div class="idea-head"><span class="idea-num">IDEA 3</span><h3>Privacy, One Word Away</h3><p>Rosa walks in on Mrs. Chen without knocking. With WHAT™, Mrs. Chen keeps her privacy and Rosa is one word away.</p></div>
     <div class="pair">
-      <div class="card"><video controls playsinline preload="none" poster="poster-privacy.jpg?v=20261124"><source src="ad-privacy.mp4?v=20261124" type="video/mp4"></video><div class="meta"><div class="num">NARRATED</div><p><span class="len">19 sec</span></p></div></div>
-      <div class="card"><video controls playsinline preload="none" poster="poster-privacy-15.jpg?v=20261124"><source src="ad-privacy-15.mp4?v=20261124" type="video/mp4"></video><div class="meta"><div class="num">15 SECONDS</div><p><span class="len">14 sec</span></p></div></div>
+      <div class="card"><video controls playsinline preload="none" poster="poster-privacy.jpg?v=20261227"><source src="ad-privacy.mp4?v=20261227" type="video/mp4"></video><div class="meta"><div class="num">NARRATED</div><p><span class="len">24 sec</span></p></div></div>
+      <div class="card"><video controls playsinline preload="none" poster="poster-privacy-15.jpg?v=20261227"><source src="ad-privacy-15.mp4?v=20261227" type="video/mp4"></video><div class="meta"><div class="num">15 SECONDS</div><p><span class="len">15 sec</span></p></div></div>
     </div>
   </section>
   <section class="idea">
-    <div class="idea-head"><span class="idea-num">IDEA 4</span><h3>The Gift</h3><p>A daughter gives her parents a pair. Mom says "George?" and he answers.</p></div>
+    <div class="idea-head"><span class="idea-num">IDEA 4</span><h3>The Gift</h3><p>Mom can't find Dad while her daughter is on the phone. With WHAT™, she says "George?" and he answers.</p></div>
     <div class="pair">
-      <div class="card"><video controls playsinline preload="none" poster="poster-gift.jpg?v=20261124"><source src="ad-gift.mp4?v=20261124" type="video/mp4"></video><div class="meta"><div class="num">NARRATED</div><p><span class="len">18 sec</span></p></div></div>
-      <div class="card"><video controls playsinline preload="none" poster="poster-gift-15.jpg?v=20261124"><source src="ad-gift-15.mp4?v=20261124" type="video/mp4"></video><div class="meta"><div class="num">15 SECONDS</div><p><span class="len">14 sec</span></p></div></div>
+      <div class="card"><video controls playsinline preload="none" poster="poster-gift.jpg?v=20261227"><source src="ad-gift.mp4?v=20261227" type="video/mp4"></video><div class="meta"><div class="num">NARRATED</div><p><span class="len">24 sec</span></p></div></div>
+      <div class="card"><video controls playsinline preload="none" poster="poster-gift-15.jpg?v=20261227"><source src="ad-gift-15.mp4?v=20261227" type="video/mp4"></video><div class="meta"><div class="num">15 SECONDS</div><p><span class="len">16 sec</span></p></div></div>
     </div>
   </section>
   <section class="idea">
-    <div class="idea-head"><span class="idea-num">IDEA 5</span><h3>Tom and Linda</h3><p>Tom says "dinner's ready" once, and Linda hears it upstairs.</p></div>
+    <div class="idea-head"><span class="idea-num">IDEA 5</span><h3>Tom and Linda</h3><p>Tom yells "dinner's ready" twice and nobody hears. With WHAT™, he says it once.</p></div>
     <div class="pair">
-      <div class="card"><video controls playsinline preload="none" poster="poster-tom-linda.jpg?v=20261124"><source src="ad-tom-linda.mp4?v=20261124" type="video/mp4"></video><div class="meta"><div class="num">NARRATED</div><p><span class="len">17 sec</span></p></div></div>
-      <div class="card"><video controls playsinline preload="none" poster="poster-tom-linda-15.jpg?v=20261124"><source src="ad-tom-linda-15.mp4?v=20261124" type="video/mp4"></video><div class="meta"><div class="num">15 SECONDS</div><p><span class="len">14 sec</span></p></div></div>
+      <div class="card"><video controls playsinline preload="none" poster="poster-tom-linda.jpg?v=20261227"><source src="ad-tom-linda.mp4?v=20261227" type="video/mp4"></video><div class="meta"><div class="num">NARRATED</div><p><span class="len">18 sec</span></p></div></div>
+      <div class="card"><video controls playsinline preload="none" poster="poster-tom-linda-15.jpg?v=20261227"><source src="ad-tom-linda-15.mp4?v=20261227" type="video/mp4"></video><div class="meta"><div class="num">15 SECONDS</div><p><span class="len">15 sec</span></p></div></div>
     </div>
   </section>
+</div>
+
+<h2>After the video</h2>
+<p class="lede">Under each ad, viewers can flip through these cards on their own: what WHAT™ is, how it works, the $229 price, and a code to scan. Swipe or use the arrows.</p>
+<div class="flip" aria-label="About WHAT, swipe through">
+  <div class="flip-track">
+    <div class="slide"><img class="ph" src="../hero-badges.jpg" alt="Two WHAT badges" loading="lazy"><span class="k">MEET WHAT™</span><h3>Just say a name.</h3><p>A small badge you wear. Say someone's name and talk to them from anywhere in the house.</p></div>
+    <div class="slide"><span class="k">HOW IT WORKS</span><h3>Say a name. Talk. Done.</h3><p>No buttons, no screen, no menus, nothing to press. Pin it on and talk. They hear you clearly, downstairs, in the garage, or out on the lanai.</p></div>
+    <div class="slide"><img class="ph" src="../wearing-badge.jpg" alt="A mother wearing a WHAT badge" loading="lazy"><span class="k">NOTHING TO SET UP</span><h3>No phone. No app. No Wi-Fi.</h3><p>The badges talk directly to each other, so your conversations stay inside your home.</p></div>
+    <div class="slide"><span class="k">THE PRICE</span><div class="price">$229</div><h3>Two badges, one for each of you.</h3><p>That's the full price of the finished product. Reserve a pair today for $10, fully refundable at any time.</p></div>
+    <div class="slide"><span class="k">SCAN TO RESERVE</span><img class="qr" src="qr-whatbadge.svg" alt="QR code that opens whatbadge.com"><h3>whatbadge.com</h3><p>Point your phone's camera at the code, or tap below.</p><a class="btn" href="https://whatbadge.com/">Reserve a pair for $10</a></div>
+  </div>
+  <div class="flip-nav"><button type="button" class="flip-prev" aria-label="Previous card">‹</button><div class="flip-dots"></div><button type="button" class="flip-next" aria-label="Next card">›</button></div>
 </div>
 
 <h2>Image ads</h2>
 <p class="lede">One still ad for each video idea, plus one of the product by itself. Each also comes in a tall version for Stories.</p>
 <div class="grid images">
-  <div class="card"><img src="img-product.jpg?v=20261124" alt="Image ad 1: two WHAT badges with 'Talk to each other from anywhere in the house' and a reserve button" loading="lazy">
+  <div class="card"><img src="img-product.jpg?v=20261227" alt="Image ad 1: two WHAT badges with 'Talk to each other from anywhere in the house' and a reserve button" loading="lazy">
     <div class="meta"><div class="num">IMAGE A</div><h3>The product</h3></div></div>
-  <div class="card"><img src="img-over-the-game.jpg?v=20261124" alt="Image ad 2: man watching a ball game wearing a WHAT badge, 'TV too loud to talk?'" loading="lazy">
+  <div class="card"><img src="img-over-the-game.jpg?v=20261227" alt="Image ad 2: man watching a ball game wearing a WHAT badge, 'TV too loud to talk?'" loading="lazy">
     <div class="meta"><div class="num">IMAGE B</div><h3>Over the Game</h3></div></div>
-  <div class="card"><img src="img-gift.jpg?v=20261124" alt="Image ad 3: mother receiving a WHAT badge, 'The easiest gift they'll ever use'" loading="lazy">
+  <div class="card"><img src="img-gift.jpg?v=20261227" alt="Image ad 3: mother receiving a WHAT badge, 'The easiest gift they'll ever use'" loading="lazy">
     <div class="meta"><div class="num">IMAGE C</div><h3>The Gift</h3></div></div>
-  <div class="card"><img src="img-groceries.jpg?v=20261124" alt="Image ad D: man on the couch wearing a WHAT badge, 'Stop shouting between rooms'" loading="lazy">
+  <div class="card"><img src="img-groceries.jpg?v=20261227" alt="Image ad D: man on the couch wearing a WHAT badge, 'Stop shouting between rooms'" loading="lazy">
     <div class="meta"><div class="num">IMAGE D</div><h3>Groceries</h3></div></div>
-  <div class="card"><img src="img-privacy.jpg?v=20261124" alt="Image ad E: older woman with a walker wearing a WHAT badge, 'Help is one word away'" loading="lazy">
+  <div class="card"><img src="img-privacy.jpg?v=20261227" alt="Image ad E: older woman with a walker wearing a WHAT badge, 'Help is one word away'" loading="lazy">
     <div class="meta"><div class="num">IMAGE E</div><h3>Privacy, One Word Away</h3></div></div>
-  <div class="card"><img src="img-tom-linda.jpg?v=20261124" alt="Image ad F: smiling woman in an armchair wearing a WHAT badge, 'Dinner's ready. Say it once.'" loading="lazy">
+  <div class="card"><img src="img-tom-linda.jpg?v=20261227" alt="Image ad F: smiling woman in an armchair wearing a WHAT badge, 'Dinner's ready. Say it once.'" loading="lazy">
     <div class="meta"><div class="num">IMAGE F</div><h3>Tom and Linda</h3></div></div>
 </div>
 
 <footer>This page is for review only and isn't linked from the main site.</footer>
 </div>
+<script src="player.js?v=1"></script>
 </body>
 </html>
