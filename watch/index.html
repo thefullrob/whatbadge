@@ -51,6 +51,12 @@ h2{font:800 clamp(1.6rem,4vw,2.2rem)/1.1 var(--display);margin:56px 0 6px}
 footer{margin:64px 0 0;padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:1rem}
 
 .vwrap{position:relative}
+.vbar{display:flex;align-items:center;gap:12px;padding:10px 14px 0}
+.vbtn{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;position:relative;padding:0}
+.vbtn::before{content:"";position:absolute;left:17px;top:13px;border-left:14px solid var(--ink);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.vbtn.on::before{left:15px;top:14px;width:4px;height:14px;border:0;border-left:4px solid var(--ink);border-right:4px solid var(--ink)}
+.vseek{flex:1;min-width:0;height:28px;accent-color:var(--green);cursor:pointer}
+.vtime{flex:none;font:600 .9rem/1 var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
 .vover{position:absolute;inset:0;border:0;padding:0;margin:0;cursor:pointer;background:#000 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
 .vover[hidden]{display:none}
 .vplay{width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.55);box-shadow:0 0 0 2px rgba(255,255,255,.85) inset;position:relative}
@@ -88,15 +94,15 @@ footer{margin:64px 0 0;padding:28px 0 48px;border-top:1px solid var(--line);colo
   <section class="idea">
     <div class="idea-head"><h3>Groceries</h3><p>Julie can't get Brad's attention from the garage. With WHAT™, he hears her the first time.</p></div>
     <div class="pair">
-      <div class="card"><video controls playsinline preload="metadata" poster="../review/poster-groceries.jpg?v=20261228"><source src="../review/ad-groceries.mp4?v=20261228" type="video/mp4"></video><div class="meta"><div class="num">WITH NARRATOR</div><p><span class="len">28 sec</span></p></div></div>
-      <div class="card"><video controls playsinline preload="metadata" poster="../review/poster-groceries-15.jpg?v=20261228"><source src="../review/ad-groceries-15.mp4?v=20261228" type="video/mp4"></video><div class="meta"><div class="num">15 SECONDS</div><p><span class="len">15 sec</span></p></div></div>
+      <div class="card"><video playsinline preload="metadata" poster="../review/poster-groceries.jpg?v=20261228"><source src="../review/ad-groceries.mp4?v=20261228" type="video/mp4"></video><div class="meta"><div class="num">WITH NARRATOR</div><p><span class="len">28 sec</span></p></div></div>
+      <div class="card"><video playsinline preload="metadata" poster="../review/poster-groceries-15.jpg?v=20261228"><source src="../review/ad-groceries-15.mp4?v=20261228" type="video/mp4"></video><div class="meta"><div class="num">15 SECONDS</div><p><span class="len">15 sec</span></p></div></div>
     </div>
   </section>
   <section class="idea">
     <div class="idea-head"><h3>The Gift</h3><p>Mom can't find Dad while her daughter is on the phone. With WHAT™, she says "George?" and he answers.</p></div>
     <div class="pair">
-      <div class="card"><video controls playsinline preload="metadata" poster="../review/poster-gift.jpg?v=20261228"><source src="../review/ad-gift.mp4?v=20261228" type="video/mp4"></video><div class="meta"><div class="num">WITH NARRATOR</div><p><span class="len">22 sec</span></p></div></div>
-      <div class="card"><video controls playsinline preload="metadata" poster="../review/poster-gift-15.jpg?v=20261228"><source src="../review/ad-gift-15.mp4?v=20261228" type="video/mp4"></video><div class="meta"><div class="num">15 SECONDS</div><p><span class="len">16 sec</span></p></div></div>
+      <div class="card"><video playsinline preload="metadata" poster="../review/poster-gift.jpg?v=20261228"><source src="../review/ad-gift.mp4?v=20261228" type="video/mp4"></video><div class="meta"><div class="num">WITH NARRATOR</div><p><span class="len">22 sec</span></p></div></div>
+      <div class="card"><video playsinline preload="metadata" poster="../review/poster-gift-15.jpg?v=20261228"><source src="../review/ad-gift-15.mp4?v=20261228" type="video/mp4"></video><div class="meta"><div class="num">15 SECONDS</div><p><span class="len">16 sec</span></p></div></div>
     </div>
   </section>
 </div>
@@ -115,6 +121,6 @@ footer{margin:64px 0 0;padding:28px 0 48px;border-top:1px solid var(--line);colo
 
 <footer>Learn more and reserve a pair for $10 (fully refundable) at <a href="https://whatbadge.com/" style="color:inherit">whatbadge.com</a>.</footer>
 </div>
-<script src="../review/player.js?v=1"></script>
+<script src="../review/player.js?v=2"></script>
 </body>
 </html>
