@@ -245,11 +245,13 @@ header.top .wrap{padding-block:10px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sign .err{color:#FF9B80}}
 .sign .err:empty{display:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.sign h3{font-size:1.65rem;font-weight:800}
+.sign h3{font-size:1.45rem;line-height:1.2;font-weight:800}
 .sign .ok{color:var(--green);font-weight:700;margin-bottom:8px}
 .ans{display:grid;gap:10px;margin-top:16px}
 .ans .btn{background:transparent;color:var(--ink);border-color:var(--ink)}
-.ans .btn:hover{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+@media (hover:hover) and (pointer:fine){.ans .btn:hover{background:var(--green);border-color:var(--green);color:var(--green-ink)}}
+@media (hover:none){.ans .btn:hover{background:transparent;color:var(--ink)}}
+.ans .btn:active{background:var(--green);border-color:var(--green);color:var(--green-ink)}
 .box{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px;font-size:var(--step-1);line-height:1.35}
 .box li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
 .box li::before{content:"";width:12px;height:22px;border:solid var(--green);border-width:0 4px 4px 0;transform:rotate(42deg);margin:0 0 0 7px}
@@ -304,8 +306,8 @@ header.top .wrap{padding-block:10px}
           </div>
           <div class="step-2" hidden tabindex="-1">
             <p class="ok">You’re on the list. One quick question:</p>
-            <h3>Would you buy a pair at $229?</h3>
-            <div class="ans"><button class="btn" type="button" data-a="Yes">Yes</button><button class="btn" type="button" data-a="Maybe">Maybe</button><button class="btn" type="button" data-a="No">No</button></div>
+            <h3>If WHAT™ were available today at $229 for the pair, how likely would you be to buy it?</h3>
+            <div class="ans"><button class="btn" type="button" data-a="Definitely would buy">Definitely would buy</button><button class="btn" type="button" data-a="Probably would buy">Probably would buy</button><button class="btn" type="button" data-a="Interested, but the price is too high">Interested, but the price is too high</button><button class="btn" type="button" data-a="Not interested">Not interested</button></div>
           </div>
           <div class="step-3" hidden tabindex="-1">
             <h3>Thank you!</h3>
@@ -411,8 +413,8 @@ header.top .wrap{padding-block:10px}
           </div>
           <div class="step-2" hidden tabindex="-1">
             <p class="ok">You’re on the list. One quick question:</p>
-            <h3>Would you buy a pair at $229?</h3>
-            <div class="ans"><button class="btn" type="button" data-a="Yes">Yes</button><button class="btn" type="button" data-a="Maybe">Maybe</button><button class="btn" type="button" data-a="No">No</button></div>
+            <h3>If WHAT™ were available today at $229 for the pair, how likely would you be to buy it?</h3>
+            <div class="ans"><button class="btn" type="button" data-a="Definitely would buy">Definitely would buy</button><button class="btn" type="button" data-a="Probably would buy">Probably would buy</button><button class="btn" type="button" data-a="Interested, but the price is too high">Interested, but the price is too high</button><button class="btn" type="button" data-a="Not interested">Not interested</button></div>
           </div>
           <div class="step-3" hidden tabindex="-1">
             <h3>Thank you!</h3>
@@ -463,7 +465,7 @@ function save(email, answer) {
   return fetch(FORM, { method: "POST", mode: "no-cors", keepalive: true, body: d });
 }
 const cards = [...document.querySelectorAll(".sign")];
-let who = "", done = false;
+let who = "", done = false, asked = 0;
 const bar = document.getElementById("sticky");
 function show(n) {
   cards.forEach(c => [1, 2, 3].forEach(i => { c.querySelector(".step-" + i).hidden = i !== n; }));
@@ -481,7 +483,7 @@ cards.forEach(c => {
     try {
       await save(v);
       who = v; if (window.fbq) fbq("track", "Lead");
-      show(2);
+      show(2); asked = Date.now();
       const s = c.querySelector(".step-2"); s.focus({ preventScroll: true }); c.scrollIntoView({ block: "center", behavior: "smooth" });
     } catch (x) {
       err.textContent = "That didn’t go through. Please try again.";
@@ -489,6 +491,7 @@ cards.forEach(c => {
     }
   });
   c.querySelectorAll("[data-a]").forEach(b => b.addEventListener("click", () => {
+    if (Date.now() - asked < 700) return; /* ignore a double tap on the sign-up button */
     save(who, b.dataset.a).catch(() => {});
     if (window.fbq) fbq("trackCustom", "Answer229", { answer: b.dataset.a });
     show(3); c.querySelector(".step-3").focus({ preventScroll: true });
