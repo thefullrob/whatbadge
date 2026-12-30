@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="site-version" content="20261230162315">
+<meta name="site-version" content="20261230114807">
 <script>
 /* Cache breaker: if a newer version of the site is published, load it fresh. */
 (function(){try{var cur=document.querySelector('meta[name="site-version"]').content;fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==cur){var u=new URL(location.href);if(u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);location.replace(u.toString());}}}).catch(function(){});}catch(e){}})();
 </script>
-<title>WHAT™ Badge</title>
+<title>WHAT™ | Talk from any room</title>
 <meta property="og:title" content="WHAT™ | Talk from any room">
-<meta property="og:description" content="A small badge you wear. Say a name and talk, from anywhere in the house. Reserve a pair for $10, fully refundable.">
-<meta property="og:image" content="https://whatbadge.com/hero-badges.jpg?v=20261230162315">
+<meta property="og:description" content="WHAT™ is a small badge you wear. Say a name and talk, from any room. Two badges, $229. Be the first to know when it’s ready.">
+<meta property="og:image" content="https://whatbadge.com/hero-badges.jpg?v=20261230114807">
 <meta property="og:url" content="https://whatbadge.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="WHAT™ is a small badge you wear. Say a name and talk, from any room. Reserve a pair for $10, fully refundable.">
+<meta name="description" content="WHAT™ is a small badge you wear. Say a name and talk, from any room. Two badges, $229. Be the first to know when it’s ready.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap">
@@ -223,34 +223,97 @@ footer .wrap{padding-block:36px 120px;display:grid;gap:12px;font-size:1rem;color
   .steps{gap:8px 22px}
   .steps li:not(:last-child)::after{display:none}
 }
+
+/* ===== Landing page for ad clicks: one job, get the email ===== */
+header.top .wrap{padding-block:10px}
+.land .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(28px,5vw,72px)}
+.land h1{font-size:clamp(2.3rem,5.6vw,4rem);font-weight:800}
+.land .sub{font-size:var(--step-1);line-height:1.4;color:var(--muted);margin-top:14px;max-width:32em}
+.land .pic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius)}
+.sign{margin-top:22px;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.sign .deal{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:1.1rem}
+.sign .deal b{font-family:var(--display);font-weight:800;font-size:1.9rem;letter-spacing:-.02em;line-height:1}
+.sign form{display:grid;gap:10px;margin-top:14px}
+.sign label{font-weight:700}
+.sign input[type=email]{width:100%;font:inherit;font-size:1.15rem;padding:14px 16px;border-radius:12px;border:2px solid var(--steel);background:#fff;color:#151719;min-height:58px}
+.sign input[type=email]:focus{border-color:var(--green);outline:3px solid color-mix(in srgb,var(--green) 30%,transparent);outline-offset:0}
+.sign .btn{width:100%;font-size:1.15rem}
+.sign .btn[disabled]{opacity:.6;cursor:default}
+.sign .small{font-size:1rem;color:var(--muted);margin-top:10px}
+.sign .err{color:#A32A10;font-weight:700;font-size:1rem}
+:root[data-theme="dark"] .sign .err{color:#FF9B80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sign .err{color:#FF9B80}}
+.sign .err:empty{display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sign h3{font-size:1.65rem;font-weight:800}
+.sign .ok{color:var(--green);font-weight:700;margin-bottom:8px}
+.ans{display:grid;gap:10px;margin-top:16px}
+.ans .btn{background:transparent;color:var(--ink);border-color:var(--ink)}
+.ans .btn:hover{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+.box{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px;font-size:var(--step-1);line-height:1.35}
+.box li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.box li::before{content:"";width:12px;height:22px;border:solid var(--green);border-width:0 4px 4px 0;transform:rotate(42deg);margin:0 0 0 7px}
+.big{font-family:var(--display);font-weight:800;font-size:clamp(3.6rem,11vw,6.2rem);line-height:.95;letter-spacing:-.04em}
+.end{text-align:center}.end .sign{margin-inline:auto;text-align:left}
+@media (max-width:700px){
+  header.top .wrap{padding-block:6px}.mark{font-size:1.35rem}.mark-dot{width:20px;height:20px}
+  .land .wrap{grid-template-columns:minmax(0,1fr);gap:12px;padding-block:10px 32px}
+  .land .pic{order:-1}.land .pic img{aspect-ratio:auto;height:clamp(84px,17vh,150px);object-position:50% 42%}
+  .land h1{font-size:clamp(1.85rem,8.4vw,2.3rem)}
+  .land .sub{font-size:1.12rem;margin-top:8px}
+  .sign{margin-top:12px;padding:14px}
+  .sign .deal{gap:8px;font-size:1.05rem;flex-wrap:nowrap}.sign .deal b{font-size:1.7rem}
+  .sign form{gap:8px;margin-top:8px}.sign label{font-size:1.02rem;line-height:1.3}
+  .sign input[type=email]{min-height:52px;padding:11px 14px}.sign .btn{min-height:54px;padding:13px 20px}
+}
+@media (max-width:860px){
+  section.band{padding-block:48px}
+  .sticky{transform:translateY(110%);transition:transform .2s}.sticky.show{transform:none}
+}
+@media (max-width:700px){
+  .ads{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:-20px;padding-inline:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .ads::-webkit-scrollbar{display:none}
+  .ads figure{flex:0 0 74%;scroll-snap-align:center}
+}
 </style>
 </head>
 <body>
-<div class="preview" id="preview" hidden>
-  <div class="wrap"><b>Preview.</b><span id="previewText"></span></div>
-</div>
-
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="WHAT home"><span class="mark-dot" aria-hidden="true"></span>WHAT<span class="tm">™</span></a>
-    <a class="btn btn-primary btn-sm js-reserve" href="#reserve">Reserve for $10</a>
+    <a class="mark" href="#top" aria-label="WHAT home"><span class="mark-dot" aria-hidden="true"></span><span>WHAT<span class="tm">™</span></span></a>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero">
+  <section class="land">
     <div class="wrap">
       <div>
-        <p class="eyebrow" id="eyebrow">In-Home Direct Communication™</p>
-        <h1 id="headline">Talk to each other from anywhere in the house.</h1>
-        <p class="sub" id="sub">WHAT™ is a small badge you wear. Just say a name and start talking. They hear you clearly, whether they’re downstairs, in the garage, or out on the lanai.</p>
-        <div class="ctas">
-          <a class="btn btn-primary js-reserve" href="#reserve">Reserve a pair for $10</a>
-          <a class="btn btn-ghost" href="#commercials">Watch the commercials</a>
+        <h1 id="headline">Talk to each other from any room.</h1>
+        <p class="sub" id="sub">WHAT™ is a small badge you wear. Just say a name and start talking. No phone, no app, no&nbsp;Wi&#8209;Fi.</p>
+        <div class="sign" data-sign="1">
+          <div class="step-1">
+            <p class="deal"><b>$229</b> <span>for the pair, all in the box</span></p>
+            <form novalidate>
+              <label for="email-1">Get an email when it’s ready</label>
+              <input id="email-1" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Your email address" required>
+              <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+              <p class="err" role="alert"></p>
+              <button class="btn btn-primary" type="submit">Be the first to know</button>
+            </form>
+            <p class="small">Nothing to pay now. We’ll only email you about WHAT™.</p>
+          </div>
+          <div class="step-2" hidden tabindex="-1">
+            <p class="ok">You’re on the list. One quick question:</p>
+            <h3>Would you buy a pair at $229?</h3>
+            <div class="ans"><button class="btn" type="button" data-a="Yes">Yes</button><button class="btn" type="button" data-a="Maybe">Maybe</button><button class="btn" type="button" data-a="No">No</button></div>
+          </div>
+          <div class="step-3" hidden tabindex="-1">
+            <h3>Thank you!</h3>
+            <p class="small">You’ll be one of the first to hear when WHAT™ is ready.</p>
+          </div>
         </div>
-        <p class="fine">Fully refundable at any time.</p>
       </div>
-      <div class="media" id="media"></div>
+      <div class="pic"><img src="hero-badges.jpg?v=20261230114807" alt="Two WHAT badges, round and matte black with stainless steel rims" width="800" height="450" fetchpriority="high"></div>
     </div>
   </section>
 
@@ -258,17 +321,12 @@ footer .wrap{padding-block:36px 120px;display:grid;gap:12px;font-size:1rem;color
     <div class="wrap how">
       <div>
         <h2 class="kicker">The simplest communication device on earth.</h2>
-        <div class="vs">
-          <p>Phones need apps.</p>
-          <p>Smart speakers need Wi-Fi.</p>
-          <p>Intercoms need wiring.</p>
-          <p><strong>WHAT™ needs just a name.</strong></p>
-        </div>
         <ol class="steps" aria-label="How to use it">
           <li><span>1</span>Say a name.</li>
           <li><span>2</span>Talk.</li>
           <li><span>3</span>Done.</li>
         </ol>
+        <p class="lede">No buttons, no screen, nothing to press. And it’s right there when your hands are full or your phone’s in the other room.</p>
       </div>
       <div class="badge-stage" aria-hidden="true">
         <span class="ring"></span><span class="ring"></span><span class="ring"></span>
@@ -277,123 +335,47 @@ footer .wrap{padding-block:36px 120px;display:grid;gap:12px;font-size:1rem;color
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <h2 class="kicker">Nothing to learn. Serious engineering.</h2>
-      <div class="pair">
-        <div class="panel">
-          <p class="tag">On the outside</p>
-          <h3>No buttons. Nothing to learn.</h3>
-          <p>No screen, no menus, no passwords, nothing to press. Pin it on and talk.</p>
-        </div>
-        <div class="panel">
-          <p class="tag">On the inside</p>
-          <h3>Patent pending.</h3>
-          <ul>
-            <li>Two-way voice recognition: your message reaches only the person you named, and they know it’s really you.</li>
-            <li>Badges connect directly to each other, with no Wi-Fi, phone, or internet.</li>
-            <li>Conversations stay inside your home.</li>
-          </ul>
-        </div>
+  <section class="band" id="box">
+    <div class="wrap spec">
+      <div>
+        <p class="big">$229</p>
+        <h2 class="kicker" style="margin-top:10px">Everything’s in the box.</h2>
+        <ul class="box">
+          <li>Two WHAT™ badges, one for each of you</li>
+          <li>Two charging docks, with the cord and wall plug</li>
+          <li>Rechargeable, so you never buy batteries</li>
+          <li>No monthly fee</li>
+          <li>Set up in 5 minutes or less</li>
+        </ul>
       </div>
+      <img src="wearing-badge.jpg?v=20261230114807" alt="Helen and her daughter laughing at the kitchen table, Helen wearing her WHAT badge" width="1280" height="720" loading="lazy">
     </div>
   </section>
 
-  <section class="band alt">
+  <section class="band alt" id="commercials">
     <div class="wrap">
-      <h2 class="kicker" id="whyTitle">Made for couples</h2>
-      <div class="why" id="why"></div>
-    </div>
-  </section>
-
-  <section class="band" id="commercials">
-    <div class="wrap">
-      <h2 class="kicker">Watch the commercials</h2>
-      <p class="lede">Five homes, before and after WHAT™.</p>
-      <p class="fine" style="margin-top:8px;color:var(--muted);font-size:1rem">Concept commercials. WHAT™ is in development.</p>
+      <h2 class="kicker">See it at home</h2>
       <div class="ads">
         <figure>
-          <video playsinline preload="none" poster="spot-groceries.jpg?v=20261229222410"><source src="spot-groceries.mp4?v=20261229222410" type="video/mp4"></video>
+          <video playsinline preload="none" poster="spot-groceries.jpg?v=20261230114807"><source src="spot-groceries.mp4?v=20261230114807" type="video/mp4"></video>
           <figcaption><b>Help with the groceries</b><span>Julie’s calling for help from the car, and Brad can’t hear her over the game. With WHAT™, she says his name once and he’s on his way.</span></figcaption>
         </figure>
         <figure>
-          <video playsinline preload="none" poster="spot-privacy.jpg?v=20261229222410"><source src="spot-privacy.mp4?v=20261229222410" type="video/mp4"></video>
+          <video playsinline preload="none" poster="spot-privacy.jpg?v=20261230114807"><source src="spot-privacy.mp4?v=20261230114807" type="video/mp4"></video>
           <figcaption><b>Privacy, one word away</b><span>Mrs. Chen would like the bathroom to herself. With WHAT™, she just says Rosa’s name when she’s ready.</span></figcaption>
         </figure>
         <figure>
-          <video playsinline preload="none" poster="spot-gift.jpg?v=20261229222410"><source src="spot-gift.mp4?v=20261229222410" type="video/mp4"></video>
+          <video playsinline preload="none" poster="spot-gift.jpg?v=20261230114807"><source src="spot-gift.mp4?v=20261230114807" type="video/mp4"></video>
           <figcaption><b>The gift</b><span>Mom calls for George and he never hears her. With WHAT™, she says his name, and he answers.</span></figcaption>
         </figure>
         <figure>
-          <video playsinline preload="none" poster="spot-tom-linda.jpg?v=20261229222410"><source src="spot-tom-linda.mp4?v=20261229222410" type="video/mp4"></video>
+          <video playsinline preload="none" poster="spot-tom-linda.jpg?v=20261230114807"><source src="spot-tom-linda.mp4?v=20261230114807" type="video/mp4"></video>
           <figcaption><b>Tom and Linda</b><span>Tom calls Linda to dinner twice and gets no answer. With WHAT™, he says it once.</span></figcaption>
         </figure>
         <figure>
-          <video playsinline preload="none" poster="spot-over-the-game.jpg?v=20261229222410"><source src="spot-over-the-game.mp4?v=20261229222410" type="video/mp4"></video>
+          <video playsinline preload="none" poster="spot-over-the-game.jpg?v=20261230114807"><source src="spot-over-the-game.mp4?v=20261230114807" type="video/mp4"></video>
           <figcaption><b>Over the game</b><span>Carol can’t make out a word Ed says over the ball game. With WHAT™, she hears every word from the next room.</span></figcaption>
         </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="band alt">
-    <div class="wrap spec">
-      <img src="wearing-badge.jpg?v=20261230162315" alt="Helen and her daughter laughing at the kitchen table, Helen wearing her WHAT badge just above the left breast" width="1280" height="720" loading="lazy">
-      <div>
-        <h2 class="kicker">Two badges. One for each of you.</h2>
-        <p class="lede">One badge needs another to talk to, so WHAT™ comes as a pair.</p>
-        <dl>
-          <dt>Size</dt><dd>52 mm across (about 2 inches) and 8 mm thick.</dd>
-          <dt>Look</dt><dd>Matte black face with a polished stainless steel rim.</dd>
-          <dt>Wear it</dt><dd>Pinned just above the left breast, like a pendant.</dd>
-          <dt>Controls</dt><dd>None. Say a name and talk.</dd>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="reserve" id="reserve">
-    <div class="wrap">
-      <div class="offer">
-        <div>
-          <p class="price">$229</p>
-          <p class="price-note" id="priceNote">Two badges, one for each of you.</p>
-        </div>
-        <div>
-          <h2>Be one of the first homes with WHAT™</h2>
-          <p class="fine">Reserve a two-pack for $10. Fully refundable at any time. Locks in our best launch price. Nobody is charged the full price until we have a ship date.</p>
-          <a class="btn btn-primary" id="reserveBtn" href="#reserve">Reserve for $10</a>
-          <p class="notice" id="reserveNotice" hidden>Reservations open soon. Leave your email below and we’ll send you the link the day they open.</p>
-        </div>
-      </div>
-
-      <div class="extras">
-        <div class="extra">
-          <h3>Get updates</h3>
-          <p>We’ll email you when WHAT™ is ready. No spam.</p>
-          <form class="row js-email" data-kind="updates" novalidate>
-            <label for="email-updates">Your email</label>
-            <input id="email-updates" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-            <button class="btn btn-ghost" type="submit">Get updates</button>
-            <p class="form-msg" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-        <div class="extra" id="surveyCard">
-          <h3>Help shape WHAT™</h3>
-          <p>Answer a few quick questions. It takes about two minutes.</p>
-          <div class="row" style="display:flex;margin-top:18px"><a class="btn btn-ghost" id="surveyBtn" href="#reserve" target="_blank" rel="noopener">Take the survey</a></div>
-        </div>
-        <div class="extra" id="agencyCard" hidden>
-          <h3>Run a home care agency?</h3>
-          <p>Tell us how many clients you serve and we’ll be in touch about a pilot and agency pricing.</p>
-          <form class="row js-email" data-kind="agency" novalidate>
-            <label for="email-agency">Work email</label>
-            <input id="email-agency" name="email" type="email" autocomplete="email" placeholder="you@agency.com" required>
-            <input id="agency-clients" name="clients" type="number" min="1" inputmode="numeric" placeholder="Number of clients" aria-label="Number of clients">
-            <button class="btn btn-ghost" type="submit">Request agency info</button>
-            <p class="form-msg" role="status" aria-live="polite"></p>
-          </form>
-        </div>
       </div>
     </div>
   </section>
@@ -401,173 +383,125 @@ footer .wrap{padding-block:36px 120px;display:grid;gap:12px;font-size:1rem;color
   <section class="band">
     <div class="wrap">
       <h2 class="kicker">Questions</h2>
-      <div class="faq" id="faq"></div>
+      <div class="faq">
+        <details><summary>When can I buy it?</summary><p>WHAT™ isn’t for sale yet, and we don’t have a date to give you yet. Sign up and you’ll be one of the first to hear.</p></details>
+        <details><summary>Do we need Wi-Fi or a smartphone?</summary><p>No. The two badges are made to talk directly to each other, anywhere in your home.</p></details>
+        <details><summary>How does it know who I’m talking to?</summary><p>You say the person’s name. Each badge is designed to learn its wearer’s voice, so your words go to the right person and they know it’s you.</p></details>
+        <details><summary>How big is it?</summary><p>About 2 inches across (52 mm) and 8 mm thick, with a matte black face and a stainless steel rim. You wear it on your chest, like a pin.</p></details>
+        <details><summary>Is it a hearing aid or a medical alert?</summary><p>No. WHAT™ is for everyday talking at home. It doesn’t treat hearing loss and it doesn’t call emergency services.</p></details>
+        <details><summary>What do you do with my email?</summary><p>We use it to tell you about WHAT™, and that’s it. We don’t sell it or share it. To come off the list, just email us.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt end">
+    <div class="wrap">
+      <h2 class="kicker">Be the first to know.</h2>
+      <div class="sign" data-sign="2">
+          <div class="step-1">
+            <p class="deal"><b>$229</b> <span>for the pair, all in the box</span></p>
+            <form novalidate>
+              <label for="email-2">Get an email when it’s ready</label>
+              <input id="email-2" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Your email address" required>
+              <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+              <p class="err" role="alert"></p>
+              <button class="btn btn-primary" type="submit">Be the first to know</button>
+            </form>
+            <p class="small">Nothing to pay now. We’ll only email you about WHAT™.</p>
+          </div>
+          <div class="step-2" hidden tabindex="-1">
+            <p class="ok">You’re on the list. One quick question:</p>
+            <h3>Would you buy a pair at $229?</h3>
+            <div class="ans"><button class="btn" type="button" data-a="Yes">Yes</button><button class="btn" type="button" data-a="Maybe">Maybe</button><button class="btn" type="button" data-a="No">No</button></div>
+          </div>
+          <div class="step-3" hidden tabindex="-1">
+            <h3>Thank you!</h3>
+            <p class="small">You’ll be one of the first to hear when WHAT™ is ready.</p>
+          </div>
+        </div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>WHAT™ Wearable Home Audio Transceiver. WHAT™ is patent pending.</p>
-    <p class="contact">Questions? Email <code id="contactEmail">bradntn@gmail.com</code> <button class="btn btn-ghost btn-sm" type="button" id="copyEmail">Copy</button></p>
+    <p>WHAT™ Wearable Home Audio Transceiver. Patent pending. The commercials are dramatizations, and WHAT™ isn’t for sale yet.</p>
+    <p>Questions? Email <a href="mailto:bradntn@gmail.com">bradntn@gmail.com</a></p>
   </div>
 </footer>
 
-<div class="sticky"><a class="btn btn-primary js-reserve" href="#reserve">Reserve a pair for $10</a></div>
+<div class="sticky" id="sticky"><a class="btn btn-primary" href="#top" id="stickyBtn">Be the first to know</a></div>
 
 <script>
-/* ===== Fill these in to go live ===== */
-const CONFIG = {
-  // Stripe Payment Link for the $10 reservation, e.g. "https://buy.stripe.com/abc123"
-  reserveLink: "https://buy.stripe.com/dRm5kCgEa75T3BX5gtbo400",
-  // Form endpoint that collects emails, e.g. a Formspree form "https://formspree.io/f/xxxxxxx"
-  emailEndpoint: "",
-  // Link to the two-minute survey, e.g. a Google Form
-  surveyLink: ""
+/* Sign-ups go to Robert's Google Form "WHAT badge sign-ups".
+   One row is saved when they give their email, and a second row when they answer the question. */
+const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSf0oAFFBVxQSDDVz2O3OoCj1c4qFheSlwdNeY0-5m5XW2qhKg/formResponse";
+const F = { email: "entry.304272793", answer: "entry.1497631575", ad: "entry.404566136" };
+/* Meta pixel ID goes here when the ad account is set up. Until then nothing is tracked. */
+const PIXEL = "";
+
+const q = new URLSearchParams(location.search);
+const ad = (q.get("ad") || q.get("utm_content") || "").toLowerCase().replace(/[^a-z0-9 _-]/g, "").slice(0, 40);
+/* The headline picks up where the ad left off: whatbadge.com/?ad=groceries and so on */
+const HELLO = {
+  "groceries": "No more shouting between rooms.",
+  "over-the-game": "Hear each other, even over the game.",
+  "privacy": "Privacy, with help one word away.",
+  "gift": "Say a name. They hear you.",
+  "tom-linda": "Say it once, and they hear you."
 };
-/* ==================================== */
+if (HELLO[ad]) document.getElementById("headline").textContent = HELLO[ad];
 
-const SHARED_FAQ = [
-  ["How does WHAT™ know who’s talking?", "Each badge learns its wearer’s voice. When you say someone’s name, your message goes only to them, and their badge confirms it’s really you. It works both ways, every time."],
-  ["Is the $10 reservation refundable?", "Yes, fully and at any time. Just email us. Reserving locks in our best launch price; there’s no obligation to buy."],
-  ["When will WHAT™ ship?", "WHAT™ is in development now. Reservation holders will hear first, and no one is charged the full price until we have a ship date."],
-  ["What do you do with my email?", "We use it only to send WHAT™ updates. We never sell or share it."]
-];
-
-const VERSIONS = {
-  main: {
-    eyebrow: "In-Home Direct Communication™",
-    headline: "Talk to each other from anywhere in the house.",
-    sub: "WHAT™ is a small badge you wear. Just say a name and start talking. They hear you clearly, whether they’re downstairs, in the garage, or out on the lanai.",
-    image: "hero-badges.jpg?v=20261230162315",
-    caption: "A pair of WHAT™ badges, each about 2 inches across.",
-    whyTitle: "Made for couples",
-    why: [
-      ["No more shouting between rooms", "Say their name and talk in a normal voice. That’s it."],
-      ["Nothing to set up", "No phone, no app, no Wi-Fi. Two badges talk to each other, and that’s it."],
-      ["You always know who’s talking", "Two-way voice recognition makes sure your words reach the right person, and that they know it’s you."]
-    ],
-    priceNote: "Two badges, one for each of you.",
-    faq: [
-      ["Do we need Wi-Fi or a smartphone?", "No. The two badges talk directly to each other anywhere in your home."],
-      ["How hard is it to use?", "There’s nothing to press. Say the name of the person you want, and talk."],
-      ["Can I give a reservation as a gift?", "Yes. Reserve under your name and we’ll ask for the shipping address at launch."],
-      ["Is this a medical alert device?", "No. WHAT™ is for everyday talking between people in the home. It doesn’t call emergency services."],
-      ["Is WHAT™ a hearing aid?", "No. WHAT™ carries one person’s voice to another person’s badge. It isn’t a hearing aid and doesn’t treat hearing loss."]
-    ]
-  }
-};
-
-const $ = (s) => document.querySelector(s);
-let current = "main";
-
-function el(tag, attrs = {}, text) {
-  const n = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-  if (text != null) n.textContent = text;
-  return n;
+if (PIXEL) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL); fbq('track', 'PageView');
 }
 
-function render(key) {
-  const v = VERSIONS[key] || VERSIONS.main;
-  current = VERSIONS[key] ? key : "main";
-  $("#eyebrow").textContent = v.eyebrow;
-  $("#headline").textContent = v.headline;
-  $("#sub").textContent = v.sub;
-  $("#whyTitle").textContent = v.whyTitle;
-  $("#priceNote").textContent = v.priceNote;
-  $("#agencyCard").hidden = !v.agency;
-
-  const media = $("#media"); media.replaceChildren();
-  const fig = el("figure");
-  if (v.video) {
-    const vid = el("video", { controls: "", playsinline: "", preload: "metadata", poster: v.poster });
-    vid.append(el("source", { src: v.video, type: "video/mp4" }));
-    fig.append(vid);
-  } else {
-    fig.append(el("img", { src: v.image, alt: "Two WHAT badges, round and matte black with stainless steel rims", width: "800", height: "450" }));
-  }
-  fig.append(el("figcaption", {}, v.caption));
-  media.append(fig);
-
-  const why = $("#why"); why.replaceChildren();
-  v.why.forEach(([h, p]) => { const d = el("div"); d.append(el("h3", {}, h), el("p", {}, p)); why.append(d); });
-
-  const faq = $("#faq"); faq.replaceChildren();
-  [...v.faq, ...SHARED_FAQ].forEach(([q, a]) => {
-    const d = el("details"); d.append(el("summary", {}, q), el("p", {}, a)); faq.append(d);
-  });
-
-  setupReserve();
+function save(email, answer) {
+  const d = new URLSearchParams();
+  d.set(F.email, email); d.set(F.answer, answer || ""); d.set(F.ad, ad || "direct");
+  return fetch(FORM, { method: "POST", mode: "no-cors", keepalive: true, body: d });
 }
-
-function setupReserve() {
-  const btn = $("#reserveBtn");
-  if (CONFIG.reserveLink) {
-    const url = CONFIG.reserveLink + (CONFIG.reserveLink.includes("?") ? "&" : "?") + "client_reference_id=" + current;
-    // Same tab, so Stripe can send people back here after paying
-    btn.href = url; btn.removeAttribute("target");
-    document.querySelectorAll(".js-reserve").forEach(a => { a.href = url; });
-  } else {
-    btn.href = "#reserve"; btn.removeAttribute("target");
-  }
-  // Back from Stripe checkout: whatbadge.com/?reserved=1
-  if (new URLSearchParams(location.search).get("reserved") === "1") {
-    const n = $("#reserveNotice");
-    n.textContent = "Thank you! Your pair of WHAT™ badges is reserved. Stripe is emailing your receipt, and we’ll keep you posted as we get closer to launch. Your $10 is fully refundable any time; just reply to the receipt.";
-    n.hidden = false;
-    setTimeout(() => $("#reserve").scrollIntoView({behavior: "smooth", block: "start"}), 300);
-  }
+const cards = [...document.querySelectorAll(".sign")];
+let who = "", done = false;
+const bar = document.getElementById("sticky");
+function show(n) {
+  cards.forEach(c => [1, 2, 3].forEach(i => { c.querySelector(".step-" + i).hidden = i !== n; }));
+  done = true; bar.classList.remove("show");
 }
-
-$("#reserveBtn").addEventListener("click", (e) => {
-  if (CONFIG.reserveLink) return;
-  e.preventDefault();
-  $("#reserveNotice").hidden = false;
-  $("#email-updates").focus();
-});
-
-document.querySelectorAll(".js-email").forEach((form) => {
-  form.addEventListener("submit", async (e) => {
+cards.forEach(c => {
+  const form = c.querySelector("form"), input = form.email, err = c.querySelector(".err"), btn = form.querySelector("button");
+  input.addEventListener("input", () => { err.textContent = ""; });
+  form.addEventListener("submit", async e => {
     e.preventDefault();
-    const msg = form.querySelector(".form-msg");
-    const email = form.querySelector("input[type=email]");
-    if (!email.value || !email.checkValidity()) { msg.textContent = "Please enter a full email address, like name@example.com."; email.focus(); return; }
-    if (!CONFIG.emailEndpoint) { msg.textContent = "Sign-ups open soon. In the meantime, email bradntn@gmail.com and we’ll add you to the list."; return; }
-    const data = Object.fromEntries(new FormData(form));
-    data.list = form.dataset.kind; data.audience = current;
-    msg.textContent = "Sending…";
+    const v = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { err.textContent = "Please check your email address. It should look like name@example.com."; input.focus(); return; }
+    if (form.website.value) { show(3); return; }
+    btn.disabled = true; btn.textContent = "One second…";
     try {
-      const r = await fetch(CONFIG.emailEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) });
-      if (!r.ok) throw new Error(r.status);
-      form.reset();
-      msg.textContent = form.dataset.kind === "agency" ? "Thanks. We’ll be in touch about agency pricing." : "You’re on the list. We’ll email you when WHAT™ is ready.";
-    } catch (err) {
-      msg.textContent = "That didn’t go through. Please try again, or email bradntn@gmail.com.";
+      await save(v);
+      who = v; if (window.fbq) fbq("track", "Lead");
+      show(2);
+      const s = c.querySelector(".step-2"); s.focus({ preventScroll: true }); c.scrollIntoView({ block: "center", behavior: "smooth" });
+    } catch (x) {
+      err.textContent = "That didn’t go through. Please try again.";
+      btn.disabled = false; btn.textContent = "Be the first to know";
     }
   });
+  c.querySelectorAll("[data-a]").forEach(b => b.addEventListener("click", () => {
+    save(who, b.dataset.a).catch(() => {});
+    if (window.fbq) fbq("trackCustom", "Answer229", { answer: b.dataset.a });
+    show(3); c.querySelector(".step-3").focus({ preventScroll: true });
+  }));
 });
-
-$("#copyEmail").addEventListener("click", async () => {
-  const b = $("#copyEmail");
-  try { await navigator.clipboard.writeText($("#contactEmail").textContent); b.textContent = "Copied"; }
-  catch { const r = document.createRange(); r.selectNodeContents($("#contactEmail")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
-  setTimeout(() => (b.textContent = "Copy"), 2000);
+/* Phone: the bottom button shows only while no sign-up box is on screen */
+const seen = new Set();
+const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); bar.classList.toggle("show", !done && !seen.size); });
+cards.forEach(c => io.observe(c));
+document.getElementById("stickyBtn").addEventListener("click", e => {
+  e.preventDefault(); const i = document.getElementById("email-1"); i.focus({ preventScroll: true }); cards[0].scrollIntoView({ block: "center", behavior: "smooth" });
 });
-
-// Survey card shows only once there's a survey link
-if (CONFIG.surveyLink) $("#surveyBtn").href = CONFIG.surveyLink; else $("#surveyCard").hidden = true;
-
-// Preview strip lists what still needs connecting
-const missing = [];
-if (!CONFIG.reserveLink) missing.push("the $10 reservation checkout");
-if (!CONFIG.emailEndpoint) missing.push("email sign-ups");
-if (!CONFIG.surveyLink) missing.push("the survey");
-if (missing.length && !/whatbadge\.com$/.test(location.hostname)) { $("#preview").hidden = false; $("#previewText").textContent = " Still to connect: " + missing.join(", ") + "."; }
-
-render("main");
 </script>
-
 <script src="review/player.js?v=3"></script>
 </body>
 </html>

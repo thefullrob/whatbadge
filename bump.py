@@ -12,7 +12,7 @@ v = time.strftime('%Y%m%d%H%M%S')
 p = root / 'index.html'
 s = p.read_text(encoding='utf-8')
 s = re.sub(r'<meta name="site-version" content="[^"]*">', f'<meta name="site-version" content="{v}">', s)
-s = re.sub(r'((?:ad-[a-z-]+\.mp4|poster-[a-z-]+\.jpg|hero-badges\.jpg|wearing-badge\.jpg))(\?v=\w+)?', rf'\1?v={v}', s)
+s = re.sub(r'((?:(?:ad|spot)-[a-z-]+\.mp4|(?:poster|spot)-[a-z-]+\.jpg|hero-badges\.jpg|wearing-badge\.jpg))(\?v=\w+)?', rf'\1?v={v}', s)
 p.write_text(s, encoding='utf-8')
 (root / 'version.json').write_text(json.dumps({'v': v}) + '\n', encoding='utf-8')
 print('version', v)
