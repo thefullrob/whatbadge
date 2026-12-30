@@ -2,7 +2,7 @@
 // on an iPad those lay a dark shade over the whole picture for a few seconds.
 // The preview picture stays up until the video is really playing, and the play bar sits under the video.
 (function(){
-  var vids = [].slice.call(document.querySelectorAll('.card video'));
+  var vids = [].slice.call(document.querySelectorAll('.card video, .ads video'));
   function clock(t){ t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
   vids.forEach(function(v){
     var poster = v.getAttribute('poster');

@@ -146,13 +146,31 @@ section.alt{background:var(--paper-2)}
 .spec dd{margin:0}
 
 /* The commercials */
-.ads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,32px);margin-top:40px}
+.ads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,32px);margin-top:40px}
 .ads figure{margin:0;min-width:0}
-.ads video{display:block;width:100%;max-width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);background:#000}
+.ads video{display:block;width:100%;max-width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.vwrap{position:relative}
+.vbar{display:flex;align-items:center;gap:12px;padding:10px 14px 0}
+.vbtn{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;position:relative;padding:0}
+.vbtn::before{content:"";position:absolute;left:17px;top:13px;border-left:14px solid var(--ink);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.vbtn.on::before{left:15px;top:14px;width:4px;height:14px;border:0;border-left:4px solid var(--ink);border-right:4px solid var(--ink)}
+.vseek{flex:1;min-width:0;height:28px;accent-color:var(--green);cursor:pointer}
+.vtime{flex:none;font:600 .9rem/1 var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
+.vover{position:absolute;inset:0;border:0;padding:0;margin:0;cursor:pointer;background:#000 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+.vover[hidden]{display:none}
+.vplay{width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.55);box-shadow:0 0 0 2px rgba(255,255,255,.85) inset;position:relative}
+.vplay::after{content:"";position:absolute;left:27px;top:21px;border-left:20px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.vspin{display:none;width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;animation:vs .8s linear infinite}
+.vover.loading .vplay{display:none}.vover.loading .vspin{display:block}
+@keyframes vs{to{transform:rotate(360deg)}}
+.ads .vwrap{border-radius:var(--radius);overflow:hidden}
+.ads .vbar{padding:10px 2px 0}
+
 .ads figcaption{margin-top:12px}
 .ads figcaption b{display:block;font-family:var(--display);font-weight:700;font-size:var(--step-1)}
 .ads figcaption span{color:var(--muted)}
-@media (max-width: 860px){.ads{grid-template-columns:minmax(0,1fr)}}
+@media (max-width: 860px){.ads{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width: 560px){.ads{grid-template-columns:minmax(0,360px);justify-content:center}}
 
 /* Reserve */
 .reserve{background:var(--rv-bg);color:var(--rv-fg)}
@@ -291,28 +309,28 @@ footer .wrap{padding-block:36px 120px;display:grid;gap:12px;font-size:1rem;color
   <section class="band" id="commercials">
     <div class="wrap">
       <h2 class="kicker">Watch the commercials</h2>
-      <p class="lede">Five homes, two badges each, no shouting.</p>
+      <p class="lede">Five homes, before and after WHAT™.</p>
       <p class="fine" style="margin-top:8px;color:var(--muted);font-size:1rem">Concept commercials. WHAT™ is in development.</p>
       <div class="ads">
         <figure>
-          <video controls playsinline preload="none" poster="poster-couples.jpg?v=20261229222410"><source src="ad-couples.mp4?v=20261229222410" type="video/mp4"></video>
-          <figcaption><b>Help with the groceries</b><span>Julie’s unloading the car. Brad’s watching the game. She asks once, in a normal voice.</span></figcaption>
+          <video playsinline preload="none" poster="spot-groceries.jpg?v=20261229222410"><source src="spot-groceries.mp4?v=20261229222410" type="video/mp4"></video>
+          <figcaption><b>Help with the groceries</b><span>Julie’s calling for help from the car, and Brad can’t hear her over the game. With WHAT™, she says his name once and he’s on his way.</span></figcaption>
         </figure>
         <figure>
-          <video controls playsinline preload="none" poster="poster-caregiver.jpg?v=20261229222410"><source src="ad-caregiver.mp4?v=20261229222410" type="video/mp4"></video>
-          <figcaption><b>Privacy, one word away</b><span>Mrs. Chen has the bathroom to herself while Rosa, her aide, folds laundry down the hall. When she’s ready, she just says Rosa’s name.</span></figcaption>
+          <video playsinline preload="none" poster="spot-privacy.jpg?v=20261229222410"><source src="spot-privacy.mp4?v=20261229222410" type="video/mp4"></video>
+          <figcaption><b>Privacy, one word away</b><span>Mrs. Chen would like the bathroom to herself. With WHAT™, she just says Rosa’s name when she’s ready.</span></figcaption>
         </figure>
         <figure>
-          <video controls playsinline preload="none" poster="poster-family.jpg?v=20261229222410"><source src="ad-family.mp4?v=20261229222410" type="video/mp4"></video>
-          <figcaption><b>The gift</b><span>Karen pins a badge on her mom. Mom says Dad’s name, and he answers from his study.</span></figcaption>
+          <video playsinline preload="none" poster="spot-gift.jpg?v=20261229222410"><source src="spot-gift.mp4?v=20261229222410" type="video/mp4"></video>
+          <figcaption><b>The gift</b><span>Mom calls for George and he never hears her. With WHAT™, she says his name, and he answers.</span></figcaption>
         </figure>
         <figure>
-          <video controls playsinline preload="none" poster="poster-tom-linda.jpg?v=20261229222410"><source src="ad-tom-linda.mp4?v=20261229222410" type="video/mp4"></video>
-          <figcaption><b>Tom and Linda</b><span>Tom’s cooking in the kitchen. Linda’s in her chair in the den. They talk like they’re in the same room.</span></figcaption>
+          <video playsinline preload="none" poster="spot-tom-linda.jpg?v=20261229222410"><source src="spot-tom-linda.mp4?v=20261229222410" type="video/mp4"></video>
+          <figcaption><b>Tom and Linda</b><span>Tom calls Linda to dinner twice and gets no answer. With WHAT™, he says it once.</span></figcaption>
         </figure>
         <figure>
-          <video controls playsinline preload="none" poster="poster-hoh.jpg?v=20261229222410"><source src="ad-hoh.mp4?v=20261229222410" type="video/mp4"></video>
-          <figcaption><b>Over the game</b><span>Ed’s game is blaring in the living room. Carol’s at her sewing machine in the next room, and she hears every word he says.</span></figcaption>
+          <video playsinline preload="none" poster="spot-over-the-game.jpg?v=20261229222410"><source src="spot-over-the-game.mp4?v=20261229222410" type="video/mp4"></video>
+          <figcaption><b>Over the game</b><span>Carol can’t make out a word Ed says over the ball game. With WHAT™, she hears every word from the next room.</span></figcaption>
         </figure>
       </div>
     </div>
@@ -550,5 +568,6 @@ if (missing.length && !/whatbadge\.com$/.test(location.hostname)) { $("#preview"
 render("main");
 </script>
 
+<script src="review/player.js?v=3"></script>
 </body>
 </html>
